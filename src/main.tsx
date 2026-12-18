@@ -2,13 +2,16 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { AuthProvider } from "../src/config/AuthProvider";
+import { UserAccountProvider } from "./store/UserAccountProvider";
 
 
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AuthProvider>
-      <App />
+      <UserAccountProvider>
+        <App />
+      </UserAccountProvider>
     </AuthProvider>
-  </StrictMode>
+  </StrictMode>,
 );

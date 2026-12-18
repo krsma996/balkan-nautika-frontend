@@ -1,34 +1,31 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../../config/AuthProvider";
+import { useUserAccount } from "../../../../store/UserAccountProvider";
 
 export const useNavLinks = () => {
   const { keycloak, authenticated } = useAuth();
+  const { user } = useUserAccount();
   const navigate = useNavigate();
 
-  const firstName = keycloak.tokenParsed?.given_name;
-  const lastName = keycloak.tokenParsed?.family_name;
+  const firstName = user?.firstName ?? keycloak.tokenParsed?.given_name;
+  const lastName = user?.lastName ?? keycloak.tokenParsed?.family_name;
 
   const displayName =
     [firstName, lastName].filter(Boolean).join(" ") ||
+    user?.username ||
     keycloak.tokenParsed?.preferred_username ||
     "Korisnik";
 
   const handleLogin = () => {
-    keycloak.login({
-      redirectUri: window.location.origin,
-    });
+    keycloak.login({ redirectUri: window.location.href });
   };
 
   const handleRegister = () => {
-    keycloak.register({
-      redirectUri: window.location.origin,
-    });
+    keycloak.register({ redirectUri: window.location.href });
   };
 
   const handleLogout = () => {
-    keycloak.logout({
-      redirectUri: window.location.origin,
-    });
+    keycloak.logout({ redirectUri: window.location.origin });
   };
 
   const handlePostAd = () => {
@@ -37,16 +34,13 @@ export const useNavLinks = () => {
       return;
     }
 
-    handleLogin();
+    keycloak.login({
+      redirectUri: window.location.origin + "/postavi-oglas",
+    });
   };
 
-  const handleProfile = () => {
-    navigate("/profil");
-  };
-
-  const handleMyAds = () => {
-    navigate("/moji-oglasi");
-  };
+  const handleProfile = () => navigate("/profile");
+  const handleMyAds = () => navigate("/moji-oglasi");
 
   return {
     keycloak,
