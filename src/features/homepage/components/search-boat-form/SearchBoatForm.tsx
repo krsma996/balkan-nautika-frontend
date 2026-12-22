@@ -14,7 +14,6 @@ import { BoatType } from "./search-boat-categories/BoatType";
 import { BoatYear } from "./search-boat-categories/BoatYear";
 import { BoatCountry } from "./search-boat-categories/BoatCountry";
 
-
 type FilterGroupProps = {
   id: string;
   title: string;
@@ -22,7 +21,7 @@ type FilterGroupProps = {
   children: ReactNode;
 };
 
-const FilterGroup = ({ id, title, description, children }: FilterGroupProps) => (
+const FilterGroup = ({id,title,description,children}: FilterGroupProps) => (
   <div
     role="group"
     aria-labelledby={id}
@@ -34,10 +33,7 @@ const FilterGroup = ({ id, title, description, children }: FilterGroupProps) => 
     "
   >
     <div className="xl:pt-1">
-      <h3
-        id={id}
-        className="text-lg font-bold tracking-tight text-[#222831]"
-      >
+      <h3 id={id} className="text-lg font-bold tracking-tight text-[#222831]">
         {title}
       </h3>
       <p className="mt-1.5 max-w-xs text-sm leading-6 text-[#385170]">
@@ -48,8 +44,6 @@ const FilterGroup = ({ id, title, description, children }: FilterGroupProps) => 
     <div>{children}</div>
   </div>
 );
-
-
 
 const highlights = [
   { icon: ShieldCheck, label: "Jednostavna pretraga" },
@@ -166,11 +160,7 @@ export const SearchBoatForm = () => {
             </p>
           </div>
 
-          <form
-            className="form-typography"
-            onSubmit={handleSubmit}
-            noValidate
-          >
+          <form className="form-typography" onSubmit={handleSubmit} noValidate>
             <div className="divide-y divide-[#385170]/10">
               {/* Osnovni kriterijumi */}
               <FilterGroup
@@ -198,7 +188,7 @@ export const SearchBoatForm = () => {
               >
                 <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:grid-cols-2 xl:grid-cols-3">
                   <BoatYear />
-                  <BoatCountry/>
+                  <BoatCountry />
                   <BoatRegion />
                   <BoatCondition />
                   <BoatMaterialType />

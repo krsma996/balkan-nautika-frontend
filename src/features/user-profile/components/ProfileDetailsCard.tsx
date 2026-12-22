@@ -1,12 +1,5 @@
 import type { ComponentType, ReactNode, SVGProps } from "react";
-import {
-  AtSymbolIcon,
-  EnvelopeIcon,
-  FlagIcon,
-  PhoneIcon,
-  UserIcon,
-} from "@heroicons/react/24/outline";
-
+import {AtSymbolIcon,EnvelopeIcon,FlagIcon,PhoneIcon,UserIcon} from "@heroicons/react/24/outline";
 import type { UserAccount } from "../model/UserAccount";
 import { formatCountry } from "../../../utils/profileFormatters";
 import { ProfileCard } from "./ProfileCard";

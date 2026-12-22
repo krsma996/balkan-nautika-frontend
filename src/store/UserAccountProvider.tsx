@@ -14,13 +14,9 @@ type UserAccountContextType = {
 
 const UserAccountContext = createContext<UserAccountContextType | null>(null);
 
-export const UserAccountProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const { initialized, authenticated, keycloak } = useAuth();
+export const UserAccountProvider = ({children,} : { children: React.ReactNode;}) => {
 
+  const { initialized, authenticated, keycloak } = useAuth();
   const [user, setUser] = useState<UserAccount | null>(null);
   const [status, setStatus] = useState<SyncStatus>("idle");
   const [error, setError] = useState<string | null>(null);
