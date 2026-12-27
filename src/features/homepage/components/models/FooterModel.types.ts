@@ -53,3 +53,31 @@ export const SOCIAL_MEDIA_LINKS = [
   { id: 4, icon: faXTwitter, label: "X" },
   { id: 5, icon: faLinkedinIn, label: "LinkedIn" },
 ];
+
+/** Mora i poznate luke za pretragu plovila u footeru. */
+export const MEDITERRANEAN_SEAS = [
+  { label: "Jadransko more", ports: "Split, Zadar, Tivat", href: "#" },
+  { label: "Jonsko more", ports: "Krf, Lefkada, Zakintos", href: "#" },
+  { label: "Egejsko more", ports: "Atina, Solun, Bodrum", href: "#" },
+  { label: "Tirensko more", ports: "Napulj, Palermo, Olbija", href: "#" },
+  { label: "Ligursko more", ports: "Đenova, Sanremo, Monako", href: "#" },
+  { label: "Balearsko more", ports: "Palma, Ibica, Barselona", href: "#" },
+];
+
+/** Tipovi plovila, treća kolona u footeru. */
+export const FOOTER_BOAT_TYPES: FooterGroup[] = [
+  {
+    id: 1,
+    label: "Tipovi plovila",
+    items: [
+      { id:1, label: "Jedrilice", href: "/pretraga/tip/jedrilice" },
+      { id:2, label: "Katamarani", href: "/pretraga/tip/katamarani" },
+      { id:3, label: "Motorne jahte", href: "/pretraga/tip/motorne-jahte" },
+      { id:4, label: "Gliseri", href: "/pretraga/tip/gliseri" },
+      { id:5, label: "Gumenjaci", href: "/pretraga/tip/gumenjaci" },
+      { id:6, label: "Ribarski čamci", href: "/pretraga/tip/ribarski-camci" },
+      { id:7, label: "Guleti", href: "/pretraga/tip/guleti" },
+      { id:8, label: "Vodeni skuteri", href: "/pretraga/tip/vodeni-skuteri" },
+    ],
+  },
+];
