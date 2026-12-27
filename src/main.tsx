@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app/App";
 import { AuthProvider } from "../src/config/AuthProvider";
-import { UserAccountProvider } from "./store/UserAccountProvider";
+import { UserAccountProvider } from "./features/user-profile/store/UserAccountProvider";
 
 
 

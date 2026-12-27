@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../../../config/AuthProvider";
-import { useUserAccount } from "../../../../store/UserAccountProvider";
+import { useUserAccount } from "../../../user-profile/store/UserAccountProvider";
 
 export const useNavLinks = () => {
   const { keycloak, authenticated } = useAuth();

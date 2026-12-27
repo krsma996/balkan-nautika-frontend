@@ -1,7 +1,6 @@
-import { useUserAccount } from "../../store/UserAccountProvider";
+import { useUserAccount } from "./store/UserAccountProvider";
 import { NavBarHeader } from "../homepage/components/navbar-header/NavBarHeader";
 import { Footer } from "../homepage/components/footer/Footer";
-
 import { AccountSecurityCard } from "./components/AccountSecurityCard";
 import { ProfileAboutCard } from "./components/ProfileAboutCard";
 import { ProfileCompletionCard } from "./components/ProfileCompletionCard";

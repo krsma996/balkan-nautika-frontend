@@ -1,7 +1,7 @@
 import React, {createContext,useCallback,useContext,useEffect,useState,} from "react";
-import { useAuth } from "../config/AuthProvider";
-import type { UserAccount } from "../features/user-profile/model/UserAccount";
-import { syncCurrentUser } from "../features/user-profile/service/userAccountService";
+import { useAuth } from "../../../config/AuthProvider";
+import type { UserAccount } from "../model/UserAccount";
+import { syncCurrentUser } from "../service/userAccountService";
 
 type SyncStatus = "idle" | "loading" | "ready" | "error";
 
