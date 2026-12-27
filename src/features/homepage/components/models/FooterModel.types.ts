@@ -31,7 +31,7 @@ export const FOOTER_QUICK_LINKS: FooterGroup[] = [
 
 export const FOOTER_QUICK_SEARCH: FooterGroup[] = [
   {
-    id: 1,
+    id: 2,
     label: "Brza Pretraga",
     items: [
       { id: 1, label: "Srbija", href: "/pretraga/region/srbija" },
@@ -67,7 +67,7 @@ export const MEDITERRANEAN_SEAS = [
 /** Tipovi plovila, treća kolona u footeru. */
 export const FOOTER_BOAT_TYPES: FooterGroup[] = [
   {
-    id: 1,
+    id: 3,
     label: "Tipovi plovila",
     items: [
       { id:1, label: "Jedrilice", href: "/pretraga/tip/jedrilice" },

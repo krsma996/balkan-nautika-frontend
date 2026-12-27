@@ -1,131 +1,99 @@
-import { faAnchor, faCompass, faShip } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { HOMEPAGE_PREMIUM_PLANS } from "../models/PremiumAdsModel.types";
+import { useId } from "react";
+import { ArrowUpRight, Check } from "lucide-react";
+import { CARD_STYLES, DISPLAY, FEATURED, HOMEPAGE_PREMIUM_PLANS, TEXT } from "../models/PremiumAdsModel.types";
+import { splitTitle, pricePerDay } from "../../../../utils/premiumPlanFormatters";
+import { Engraving } from "./Engraving";
 
-const icons = [faAnchor, faCompass, faShip];
+
+
+
 
 export const PremiumAds = () => {
+  const headingId = useId();
+
   return (
-    <section className="mx-auto max-w-[1556px] px-5 py-20 sm:px-8 lg:px-12">
-      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#222831] via-[#222831] to-[#385170] px-6 py-14 sm:px-10 sm:py-16">
-        {/* Background glow */}
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#385170]/20 blur-3xl"/>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#385170]/10 blur-3xl"
-        />
+    <section
+      aria-labelledby={headingId}
+      className={`mx-auto max-w-[1556px] px-5 py-20 text-[#222831] sm:px-8 lg:px-12 ${TEXT}`}
+    >
+      <header className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+        <h2
+          id={headingId}
+          className="text-[clamp(3rem,5.6vw,5.5rem)] font-bold leading-none tracking-[-0.01em]"
+        >
+          Premium oglasi
+        </h2>
+        <p className="max-w-[52ch] text-base leading-7 text-[#4B5565] sm:text-lg sm:leading-8 lg:justify-self-end">
+          Tri nivoa isticanja — od prve pretrage do vrha liste. Što viši čin, to veća vidljivost
+          tvog oglasa.
+        </p>
+      </header>
 
-        {/* Header */}
-        <div className="relative z-10 mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-lg">
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Premium oglasi
-            </h2>
-            <p className="mt-3 text-base leading-7 text-white/60">
-              Tri nivoa isticanja — od prve pretrage do vrha liste. Što viši
-              čin, to veća vidljivost tvog oglasa.
-            </p>
-          </div>
+      <ul className="mt-10 grid gap-5 lg:mt-14 lg:grid-cols-[1fr_1fr_1.25fr] lg:gap-6">
+        {HOMEPAGE_PREMIUM_PLANS.map((plan, index) => {
+          const style = CARD_STYLES[index % CARD_STYLES.length];
+          const { label, mark, unit, days } = splitTitle(plan.title);
+          const perDay = pricePerDay(plan.price, days);
 
-          <div className="flex items-center gap-3 text-white/50">
-            <span className="h-px w-8 bg-white/20" />
-            <span className="text-sm">Bez obaveze, otkaži bilo kada</span>
-          </div>
-        </div>
+          return (
+            <li
+              key={plan.title}
+              className={`group relative isolate flex min-h-[27rem] flex-col overflow-hidden rounded-[28px] p-7 transition-[transform,box-shadow] duration-500 ease-out hover:-translate-y-2 motion-reduce:transition-none motion-reduce:hover:translate-y-0 lg:min-h-[33rem] xl:p-9 ${style.card}`}
+            >
+              <Engraving className={style.engraving} />
 
-        {/* Tiers */}
-        <div className="relative z-10 grid gap-6 lg:grid-cols-3 lg:items-center">
-          {HOMEPAGE_PREMIUM_PLANS.map((plan, i) => {
-            const isFeatured = i === 1;
+              <h3 className="sr-only">{plan.title}</h3>
 
-            return (
-              <div
-                key={plan.title ?? i}
-                className={
-                  isFeatured
-                    ? "relative z-10 flex flex-col rounded-2xl border-2 border-[#385170] bg-[#e7eaf6] p-8 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1 lg:scale-105 lg:p-9"
-                    : "flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-8 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.07]"
-                }
-              >
-                {/* Signal flag — samo preporučeni paket ga ima */}
-                {isFeatured && (
-                  <span className="absolute -top-4 left-8 inline-flex items-center bg-[#385170] py-1.5 pl-4 pr-6 text-xs font-semibold text-white [clip-path:polygon(0_0,100%_0,82%_50%,100%_100%,0_100%)]">
+              <div className="flex min-h-8 items-center justify-between gap-4">
+                <span aria-hidden="true" className="text-lg font-medium leading-8">
+                  {label}
+                </span>
+                {index === FEATURED && (
+                  <span className="rounded-full bg-white px-3.5 text-[13px] font-bold leading-8 text-[#22364F]">
                     Najbolji izbor
                   </span>
                 )}
+              </div>
 
-                {/* Rank stripes — oznaka nivoa, ne dekoracija */}
-                <div className="mb-5 flex items-center gap-1.5">
-                  {Array.from({ length: i + 1 }).map((_, s) => (
-                    <span
-                      key={s}
-                      className={`h-1 w-6 rounded-full ${
-                        isFeatured ? "bg-[#385170]" : "bg-white/25"
-                      }`}
-                    />
-                  ))}
+              <p aria-hidden="true" className={`mt-auto flex items-baseline gap-3 pt-10 font-bold ${DISPLAY}`}>
+                <span className={`text-[8.5rem] leading-[0.82] tracking-[-0.02em] tabular-nums xl:text-[11rem] ${style.mark}`}>
+                  {mark}
+                </span>
+                {unit && <span className="text-3xl leading-none xl:text-4xl">{unit}</span>}
+              </p>
+
+              <p className={`mt-7 text-base leading-7 xl:text-lg ${style.muted}`}>{plan.desc}</p>
+
+              <div className={`mt-6 flex items-end justify-between gap-4 border-t pt-6 ${style.line}`}>
+                <div className="min-h-[4.5rem]">
+                  <p className={`text-[2.75rem] font-bold leading-none ${DISPLAY}`}>{plan.price}</p>
+                  {perDay && <p className={`mt-2 text-sm leading-5 ${style.muted}`}>{perDay}</p>}
                 </div>
 
-                {/* Icon */}
-                <div
-                  className={
-                    isFeatured
-                      ? "mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-[#385170] text-white shadow-md"
-                      : "mb-6 flex h-12 w-12 items-center justify-center rounded-lg bg-white/10 text-[#8ea3bb]"
-                  }
-                >
-                  <FontAwesomeIcon icon={icons[i % icons.length]} size="lg" />
-                </div>
-
-                {/* Title */}
-                <h3
-                  className={
-                    isFeatured
-                      ? "text-lg font-semibold tracking-tight text-[#222831]"
-                      : "text-lg font-semibold tracking-tight text-white"
-                  }
-                >
-                  {plan.title}
-                </h3>
-
-                {/* Price */}
-                <p
-                  className={
-                    isFeatured
-                      ? "mt-3 text-4xl font-bold tracking-tight text-[#222831]"
-                      : "mt-3 text-3xl font-bold tracking-tight text-white"
-                  }
-                >
-                  {plan.price}
-                </p>
-
-                {/* Description */}
-                <p
-                  className={
-                    isFeatured
-                      ? "mt-4 flex-1 text-sm leading-relaxed text-gray-600"
-                      : "mt-4 flex-1 text-sm leading-relaxed text-white/55"
-                  }
-                >
-                  {plan.desc}
-                </p>
-
-                {/* Button */}
                 <button
                   type="button"
-                  className={
-                    isFeatured
-                      ? "mt-8 w-full rounded-xl bg-[#222831] py-3 font-medium text-white transition duration-300 hover:bg-[#385170] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#385170]"
-                      : "mt-8 w-full rounded-xl border border-white/20 py-3 font-medium text-white transition duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40"
-                  }
+                  aria-label={`Izaberi: ${plan.title}`}
+                  className={`inline-flex h-[54px] shrink-0 items-center gap-3.5 rounded-full pl-6 pr-1.5 text-[15px] font-bold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-4 ${style.button}`}
                 >
-                  Izaberi paket
+                  Izaberi
+                  <span className={`flex h-11 w-11 items-center justify-center rounded-full ${style.buttonIcon}`}>
+                    <ArrowUpRight
+                      size={18}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+                    />
+                  </span>
                 </button>
               </div>
-            );
-          })}
-        </div>
-      </div>
+            </li>
+          );
+        })}
+      </ul>
+
+      <p className="mt-8 flex items-center gap-2 text-[15px] font-medium text-[#4B5565]">
+        <Check size={17} strokeWidth={2.6} aria-hidden="true" className="shrink-0 text-[#385170]" />
+        Bez obaveze, otkaži bilo kada
+      </p>
     </section>
   );
 };
