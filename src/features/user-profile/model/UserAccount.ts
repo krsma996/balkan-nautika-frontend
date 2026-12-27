@@ -6,6 +6,7 @@ export type UserAccount = {
   lastName: string;
   phone: string;
   countryCode: string | null;
+  city: string | null;
   avatarUrl: string | null;
   bio: string | null;
   active: boolean;
