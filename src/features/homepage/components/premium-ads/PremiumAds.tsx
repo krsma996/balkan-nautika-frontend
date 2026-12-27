@@ -6,56 +6,17 @@ const icons = [faAnchor, faCompass, faShip];
 
 export const PremiumAds = () => {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20">
-      <div
-        className="relative overflow-hidden
-                   rounded-[2rem] bg-gradient-to-br 
-                   from-[#222831] via-[#222831] to-[#385170]
-                   px-6 py-14 sm:px-10 sm:py-16">
-
+    <section className="mx-auto max-w-[1556px] px-5 py-20 sm:px-8 lg:px-12">
+      <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#222831] via-[#222831] to-[#385170] px-6 py-14 sm:px-10 sm:py-16">
+        {/* Background glow */}
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#385170]/20 blur-3xl"/>
         <div
           aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute
-            -right-24
-            -top-24
-            h-80
-            w-80
-            rounded-full
-            bg-[#385170]/20
-            blur-3xl
-          "
-        />
-        <div
-          aria-hidden="true"
-          className="
-            pointer-events-none
-            absolute
-            -bottom-32
-            -left-24
-            h-72
-            w-72
-            rounded-full
-            bg-[#385170]/10
-            blur-3xl
-          "
+          className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-[#385170]/10 blur-3xl"
         />
 
         {/* Header */}
-        <div
-          className="
-            relative
-            z-10
-            mb-12
-            flex
-            flex-col
-            gap-6
-            sm:flex-row
-            sm:items-end
-            sm:justify-between
-          "
-        >
+        <div className="relative z-10 mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-lg">
             <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Premium oglasi
@@ -82,57 +43,13 @@ export const PremiumAds = () => {
                 key={plan.title ?? i}
                 className={
                   isFeatured
-                    ? `
-                        relative
-                        z-10
-                        flex
-                        flex-col
-                        rounded-2xl
-                        border-2
-                        border-[#385170]
-                        bg-[#e7eaf6]
-                        p-8
-                        shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)]
-                        transition-transform
-                        duration-300
-                        hover:-translate-y-1
-                        lg:scale-105
-                        lg:p-9
-                      `
-                    : `
-                        flex
-                        flex-col
-                        rounded-2xl
-                        border
-                        border-white/10
-                        bg-white/[0.04]
-                        p-8
-                        transition-all
-                        duration-300
-                        hover:-translate-y-1
-                        hover:bg-white/[0.07]
-                      `
+                    ? "relative z-10 flex flex-col rounded-2xl border-2 border-[#385170] bg-[#e7eaf6] p-8 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.5)] transition-transform duration-300 hover:-translate-y-1 lg:scale-105 lg:p-9"
+                    : "flex flex-col rounded-2xl border border-white/10 bg-white/[0.04] p-8 transition-all duration-300 hover:-translate-y-1 hover:bg-white/[0.07]"
                 }
               >
                 {/* Signal flag — samo preporučeni paket ga ima */}
                 {isFeatured && (
-                  <span
-                    className="
-                      absolute
-                      -top-4
-                      left-8
-                      inline-flex
-                      items-center
-                      bg-[#385170]
-                      py-1.5
-                      pl-4
-                      pr-6
-                      text-xs
-                      font-semibold
-                      text-white
-                      [clip-path:polygon(0_0,100%_0,82%_50%,100%_100%,0_100%)]
-                    "
-                  >
+                  <span className="absolute -top-4 left-8 inline-flex items-center bg-[#385170] py-1.5 pl-4 pr-6 text-xs font-semibold text-white [clip-path:polygon(0_0,100%_0,82%_50%,100%_100%,0_100%)]">
                     Najbolji izbor
                   </span>
                 )}
@@ -198,39 +115,8 @@ export const PremiumAds = () => {
                   type="button"
                   className={
                     isFeatured
-                      ? `
-                          mt-8
-                          w-full
-                          rounded-xl
-                          bg-[#222831]
-                          py-3
-                          font-medium
-                          text-white
-                          transition
-                          duration-300
-                          hover:bg-[#385170]
-                          focus-visible:outline
-                          focus-visible:outline-2
-                          focus-visible:outline-offset-2
-                          focus-visible:outline-[#385170]
-                        `
-                      : `
-                          mt-8
-                          w-full
-                          rounded-xl
-                          border
-                          border-white/20
-                          py-3
-                          font-medium
-                          text-white
-                          transition
-                          duration-300
-                          hover:bg-white/10
-                          focus-visible:outline
-                          focus-visible:outline-2
-                          focus-visible:outline-offset-2
-                          focus-visible:outline-white/40
-                        `
+                      ? "mt-8 w-full rounded-xl bg-[#222831] py-3 font-medium text-white transition duration-300 hover:bg-[#385170] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#385170]"
+                      : "mt-8 w-full rounded-xl border border-white/20 py-3 font-medium text-white transition duration-300 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/40"
                   }
                 >
                   Izaberi paket

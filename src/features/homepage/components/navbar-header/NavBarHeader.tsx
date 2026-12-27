@@ -30,18 +30,11 @@ export const NavBarHeader = () => {
   ];
 
   return (
-    <Disclosure as="nav" className="w-full bg-[#222831] pr-10">
+    <Disclosure as="nav" className="w-full bg-[#222831]">
       {({ open }) => (
         <>
           {/* MAIN HEADER */}
-          <div
-            className="
-              mx-auto flex min-h-[72px]
-              max-w-7xl items-center
-              justify-between
-              px-4 sm:px-6 lg:px-8
-            "
-          >
+          <div className="mx-auto flex min-h-[72px] max-w-[1556px] items-center justify-between px-5 sm:px-8 lg:px-12">
             {/* BRAND */}
             <a
               href="/"
@@ -233,12 +226,7 @@ export const NavBarHeader = () => {
               bg-[#222831] md:hidden
             "
           >
-            <div
-              className="
-                mx-auto max-w-7xl
-                px-4 py-5 sm:px-6 lg:px-8
-              "
-            >
+            <div className="mx-auto max-w-[1556px] px-5 py-5 sm:px-8 lg:px-12">
               {/* MOBILE SOCIAL MEDIA */}
               <div
                 className="
