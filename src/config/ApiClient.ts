@@ -1,8 +1,15 @@
 import { keycloak } from "./Keycloack";
 
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+const API_BASE_URL =
+  (window.__APP_CONFIG__ as { API_BASE_URL?: string } | undefined)
+    ?.API_BASE_URL || import.meta.env.VITE_API_BASE_URL;
 
+if (!API_BASE_URL) {
+  throw new Error(
+    "VITE_API_BASE_URL is not configured (check .env.local and restart Vite).",
+  );
+}
 type RequestOptions = RequestInit & {
   authenticated?: boolean;
 };

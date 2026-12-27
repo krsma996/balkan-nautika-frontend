@@ -1,13 +1,4 @@
-import {
-  faCompass,
-  faShip,
-  faScrewdriverWrench,
-  faTag,
-  faLightbulb,
-  faBullhorn,
-  faAnchor,
-} from "@fortawesome/free-solid-svg-icons";
-
+import {faCompass,faShip,faScrewdriverWrench,faTag,faLightbulb,faBullhorn,faAnchor} from "@fortawesome/free-solid-svg-icons";
 import { NAVIGATION_STRUCTURE } from "../models/NavigationStructureModel.types";
 import { NavigationDropdown } from "./NavigationDropdown";
 
@@ -24,7 +15,7 @@ export function NavbarPrimaryMenu() {
 
   return (
     <div className="relative z-40 w-full border-b border-[#385170]/10 bg-[#e7eaf6]/95 shadow-[0_4px_16px_rgba(34,40,49,0.06)] backdrop-blur-md">
-      <div className="mx-auto flex min-h-[54px] max-w-7xl items-center px-4 sm:px-6 lg:px-8">       
+      <div className="mx-auto flex min-h-[54px] max-w-7xl items-center px-4 sm:px-6 lg:px-8">
         {/* Navigation */}
         <div className="flex min-w-0 flex-1 items-center justify-center">
           <div className="flex items-center">

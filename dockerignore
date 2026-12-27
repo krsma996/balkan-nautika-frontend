@@ -1,0 +1,14 @@
+node_modules
+dist
+dist-ssr
+.git
+.gitignore
+.gitattributes
+.vscode
+.idea
+.DS_Store
+*.log
+.env*
+*.local
+Dockerfile
+.dockerignore

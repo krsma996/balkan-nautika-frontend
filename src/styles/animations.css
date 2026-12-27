@@ -1,1 +1,12 @@
 @import "tailwindcss";
+
+/* Flota u headeru pretrage: ljuljanje brodova */
+@keyframes fleet-bob {
+  from { transform: translateY(1.5px) rotate(-1.4deg); }
+  to { transform: translateY(-2px) rotate(1.4deg); }
+}
+
+/* Flota u headeru pretrage: talasi (160px = dužina talasa) */
+@keyframes fleet-drift {
+  to { transform: translateX(-160px); }
+}

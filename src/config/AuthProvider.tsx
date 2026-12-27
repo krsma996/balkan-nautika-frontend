@@ -1,14 +1,5 @@
-import React, {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
-
-import {
-  keycloak,
-  initializeKeycloak,
-} from "./Keycloack";
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { keycloak, initializeKeycloak } from "./Keycloack";
 
 type AuthContextType = {
   initialized: boolean;
@@ -17,30 +8,20 @@ type AuthContextType = {
   keycloak: typeof keycloak;
 };
 
-const AuthContext =
-  createContext<AuthContextType | null>(null);
+const AuthContext = createContext<AuthContextType | null>(null);
 
-export const AuthProvider = ({
-  children,
-}: {
-  children: React.ReactNode;
-}) => {
-  const [initialized, setInitialized] =
-    useState(false);
+export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
-  const [authenticated, setAuthenticated] =
-    useState(false);
-
-  const [authError, setAuthError] =
-    useState(false);
+  const [initialized, setInitialized] = useState(false);
+  const [authenticated, setAuthenticated] = useState(false);
+  const [authError, setAuthError] = useState(false);
 
   useEffect(() => {
     let mounted = true;
 
     const initialize = async () => {
       try {
-        const isAuthenticated =
-          await initializeKeycloak();
+        const isAuthenticated = await initializeKeycloak();
 
         if (!mounted) {
           return;
@@ -50,10 +31,7 @@ export const AuthProvider = ({
         setAuthError(false);
         setInitialized(true);
       } catch (error) {
-        console.error(
-          "Keycloak initialization failed:",
-          error
-        );
+        console.error("Keycloak initialization failed:", error);
 
         if (!mounted) {
           return;
@@ -93,10 +71,7 @@ export const AuthProvider = ({
         setAuthenticated(true);
         setAuthError(false);
       } catch (error) {
-        console.error(
-          "Keycloak token refresh failed:",
-          error
-        );
+        console.error("Keycloak token refresh failed:", error);
 
         setAuthenticated(false);
         setAuthError(true);
@@ -121,20 +96,14 @@ export const AuthProvider = ({
     keycloak,
   };
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error(
-      "useAuth must be used inside AuthProvider"
-    );
+    throw new Error("useAuth must be used inside AuthProvider");
   }
 
   return context;

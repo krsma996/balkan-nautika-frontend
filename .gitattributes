@@ -1,2 +1,6 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Svi tekstualni fajlovi uvek sa LF (Docker/Linux friendly)
+* text=auto eol=lf
+
+# Windows skripte ostaju CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
