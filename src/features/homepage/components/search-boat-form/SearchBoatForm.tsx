@@ -36,21 +36,12 @@ export const SearchBoatForm = () => {
   };
 
   return (
-    <section
-      aria-labelledby="boat-search-title"
-      className="px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8 lg:pb-24 lg:pt-16"
-    >
-      <div className="mx-auto max-w-7xl">
+    <section aria-labelledby="boat-search-title" className="px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24 lg:pt-16">
+      <div className="mx-auto max-w-[1460px]">
         {/* Header i forma su jedna kartica */}
         <div
-          className="
-            overflow-hidden rounded-2xl bg-white
-            shadow-[0_1px_2px_rgba(34,40,49,0.05),0_24px_48px_-24px_rgba(34,40,49,0.28)]
-            animate-[fadeUp_.7s_ease-out_both]
-          "
-        >
+          className="overflow-hidden rounded-2xl bg-white shadow-[0_1px_2px_rgba(34,40,49,0.05),0_24px_48px_-24px_rgba(34,40,49,0.28)] animate-[fadeUp_.7s_ease-out_both]">
           <SearchBoatHeader />
-
           <form className="form-typography" onSubmit={handleSubmit} noValidate>
             <div className="divide-y divide-[#385170]/10">
               {/* Osnovni kriterijumi */}

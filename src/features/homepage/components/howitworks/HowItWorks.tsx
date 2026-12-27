@@ -17,7 +17,7 @@ export const HowItWorks = () => {
         <div className="absolute -right-40 top-1/3 h-[400px] w-[400px] rounded-full bg-[#7897B7]/[0.08] blur-[120px]" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1556px] px-5 sm:px-8 lg:px-12">
 
         {/* SECTION HEADER */}
         <div className="mb-12 flex flex-col gap-7 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">

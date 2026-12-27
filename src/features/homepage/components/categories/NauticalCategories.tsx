@@ -22,7 +22,7 @@ export const NauticalCategories = () => {
         className="pointer-events-none absolute -right-64 bottom-0 -z-10 h-[500px] w-[500px] rounded-full bg-[#7897B7]/[0.09] blur-[140px]"
       />
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1556px] px-5 sm:px-8 lg:px-12">
 
         {/* SECTION HEADER */}
         <div className="mb-12 flex flex-col gap-7 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">

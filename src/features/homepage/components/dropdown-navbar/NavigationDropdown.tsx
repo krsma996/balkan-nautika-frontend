@@ -53,6 +53,7 @@ export const NavigationDropdown = ({label,items,icon}: Props) => {
             border-b-2
             border-transparent
             px-1
+            2xl:px-3
             text-[11px]
             font-bold
             tracking-[0.055em]
@@ -71,7 +72,8 @@ export const NavigationDropdown = ({label,items,icon}: Props) => {
           {icon && (
             <FontAwesomeIcon
               icon={icon}
-              className="
+              className="!hidden
+                2xl:!inline-block
                 text-[11px]
                 text-[#385170]/65
                 transition-colors

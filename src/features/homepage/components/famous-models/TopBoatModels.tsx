@@ -24,7 +24,7 @@ export const TopBoatModels = () => {
   };
 
   return (
-    <section aria-labelledby="top-boat-models-title" className="mx-auto max-w-[1556px] px-5 py-20 sm:px-8 lg:px-12">
+    <section aria-labelledby="top-boat-models-title" className="mx-auto max-w-[1556px] overflow-x-clip px-5 py-20 sm:px-8 lg:px-12">
       <header className="mb-12 flex items-center justify-between gap-6 md:mb-14">
         <div>
           <h2
