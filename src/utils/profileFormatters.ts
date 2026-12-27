@@ -1,4 +1,4 @@
-import type { UserAccount } from "../model/UserAccount";
+import type { UserAccount } from "../features/user-profile/model/UserAccount";
 
 const LOCALE = "sr-Latn-RS";
 
