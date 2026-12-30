@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { keycloak, initializeKeycloak } from "./Keycloack";
+import { keycloak } from "../features/auth/Keycloack"; 
+import { authService } from "../features/auth/authService"; 
 
 type AuthContextType = {
   initialized: boolean;
@@ -11,7 +12,6 @@ type AuthContextType = {
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-
   const [initialized, setInitialized] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const [authError, setAuthError] = useState(false);
@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
     const initialize = async () => {
       try {
-        const isAuthenticated = await initializeKeycloak();
+        const isAuthenticated = await authService.init(); // izmenjeno
 
         if (!mounted) {
           return;

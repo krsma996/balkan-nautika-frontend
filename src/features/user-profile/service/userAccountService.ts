@@ -1,7 +1,9 @@
 import { apiClient } from "../../../config/ApiClient";
 import type { UserAccount } from "../model/UserAccount";
+import { USERS_ENDPOINT } from "../model/userEndpoints";
 
-const USERS_ENDPOINT = "/users";
+
+
 
 let syncInFlight: { subject: string; promise: Promise<UserAccount> } | null = null;
 
@@ -14,7 +16,7 @@ export const syncCurrentUser = (subject: string): Promise<UserAccount> => {
     return syncInFlight.promise;
   }
 
-  const promise = apiClient<UserAccount>(`${USERS_ENDPOINT}`, {
+  const promise = apiClient<UserAccount>(`${USERS_ENDPOINT.sync}`, {
     method: "POST",
     authenticated: true,
   }).finally(() => {
